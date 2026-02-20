@@ -1,0 +1,4 @@
+build/
+flecs*/
+raylib*/
+.vs/
