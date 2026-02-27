@@ -1,0 +1,9 @@
+[submodule "src/engine/flecs"]
+	path = src/engine/flecs
+	url = https://github.com/SanderMertens/flecs
+[submodule "src/engine/raylib"]
+	path = src/engine/raylib
+	url = https://github.com/raysan5/raylib
+[submodule "src/engine/raylib-cpp"]
+	path = src/engine/raylib-cpp
+	url = https://github.com/RobLoach/raylib-cpp
