@@ -44,7 +44,7 @@ Result Engine::run()
 		m_window->BeginDrawing();
 			//m_scm.getCurrentScene()->render();
 			m_window->ClearBackground(RAYWHITE);
-			raylib::DrawText("Welcome to Celise Engine 2.5!", 190, 200, 20, LIGHTGRAY);
+			raylib::DrawText("Welcome to Celise Engine 2.6!", 190, 200, 20, LIGHTGRAY);
 		m_window->EndDrawing();
 	}
 	return EXIT;
