@@ -1,8 +1,15 @@
+# Project Name
 project ("Celise")
+# Project Version
+set (PROJECT_VERSION_MAJOR 0)
+set (PROJECT_VERSION_MINOR 1)
+
+# Setting Inlcude Directories
 
 set(RAYLIB_CPP_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/engine/raylib-cpp/include")
 set(FLECS_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/engine/flecs/include")
 
+# Source and Header Files
 add_executable(Celise
     "main.cpp"
     "Celise.cpp"
@@ -15,8 +22,6 @@ add_executable(Celise
     "engine/SceneManager.cpp"
  "engine/System.cpp" "engine/SceneFactory.cpp")
 
-# TODO: Make it cross-platform by using CMake's find_package for raylib and flecs.
-
 target_link_libraries(Celise PRIVATE
     raylib
     flecs::flecs_static
@@ -27,11 +32,11 @@ target_include_directories(Celise PRIVATE
     "${FLECS_INCLUDE_DIR}"
  )
 
-# TODO: Link flecs statically and remove this copy command.
-
 target_compile_definitions(Celise PRIVATE FLECS_STATIC)
 
-# TODO: Remove this when minimum required CMake version is 3.13 or greater. Update to latest CMake version is recommended.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  target_compile_options(raylib PRIVATE -Wno-tautological-compare)
+endif()
 
 if (WIN32)
     target_link_libraries(Celise PRIVATE 

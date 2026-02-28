@@ -5,6 +5,7 @@
 class Scene
 {
 	public:
+        virtual ~Scene() = default;
 		virtual void load() = 0;
 		virtual void update(float dt) = 0;
 		virtual void render() = 0;
