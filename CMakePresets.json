@@ -1,77 +1,86 @@
 ﻿{
-    "version": 3,
-    "configurePresets": [
-        {
-            "name": "ninja-clang-release",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/ninja-clang-release",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang",
-                "CMAKE_CXX_COMPILER": "clang++",
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "ninja-clang-debug",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/ninja-clang-debug",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang",
-                "CMAKE_CXX_COMPILER": "clang++",
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "ninja-clang-cl-release",
-            "displayName": "Ninja Clang-cl Release (Windows)",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/ninja-clang-cl-release",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang-cl",
-                "CMAKE_CXX_COMPILER": "clang-cl",
-                "CMAKE_BUILD_TYPE": "Release"
-            },
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            }
-        },
-        {
-            "name": "ninja-clang-cl-debug",
-            "displayName": "Ninja Clang-cl Debug (Windows)",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/ninja-clang-cl-debug",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang-cl",
-                "CMAKE_CXX_COMPILER": "clang-cl",
-                "CMAKE_BUILD_TYPE": "Debug"
-            },
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            }
-        },
-        {
-            "name": "ninja-msvc-release",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/ninja-msvc-release",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            },
-            "description": "Use from an MSVC Developer Command Prompt (cl.exe on PATH)"
-        },
-        {
-            "name": "vs2022-x64-release",
-            "generator": "Visual Studio 18 2026",
-            "binaryDir": "${sourceDir}/out/build/vs2022-x64-release",
-            "architecture": {
-                "value": "x64"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        }
-    ]
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "ninja-clang-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Release/ninja-clang",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "ninja-clang-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Debug/ninja-clang",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "ninja-clang-cl-release",
+      "displayName": "Ninja Clang-cl Release (Windows)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Release/ninja-clang-cl",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "ninja-clang-cl-debug",
+      "displayName": "Ninja Clang-cl Debug (Windows)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Debug/ninja-clang-cl",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "ninja-msvc-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Release/msvc_ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "description": "Use from an MSVC Developer Command Prompt (cl.exe on PATH)"
+    },
+    {
+      "name": "ninja-msvc-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/Debug/msvc_ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "description": "Use from an MSVC Developer Command Prompt (cl.exe on PATH)"
+    },
+    {
+      "name": "vs2022-x64-release",
+      "generator": "Visual Studio 18 2026",
+      "binaryDir": "${sourceDir}/out/build/Release/vs2022-x64-release",
+      "architecture": {
+        "value": "x64"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
 }
